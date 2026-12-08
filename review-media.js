@@ -6,6 +6,18 @@ const reviewMedia = (() => {
   const compact = quality!=='full' && phoneLayout;
   const cacheName = compact ? 'venture-beige-edits:mobile:v1' : 'venture-beige-edits:ciphertext:v1';
   const session = Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  // fetch() returns decoded bytes. GitHub Pages may gzip the ciphertext in transit,
+  // so the HTTP Content-Length is not the encrypted file size checked here.
+  const fileBytes = {
+    "s1-claude": [47256842, 8886092],
+    "s1-gemini": [43260163, 8881613],
+    "s2-claude": [37800528, 8535443],
+    "s2-gemini": [36644884, 8642194],
+    "s3-claude": [41436573, 8430060],
+    "s3-gemini": [43464415, 8442342],
+    "s4-claude": [34315611, 8129043],
+    "s4-gemini": [37019829, 8113434]
+  };
   const ready = new Set(), pending = new Map(), queue = new Set(), memory = new Map();
   const base = new URL('.',location.href);
   let key, rangeKey, disk, streaming = false, count = 0, running = 0, started = false;
@@ -67,8 +79,8 @@ const reviewMedia = (() => {
       const response=await fetch(path(id),{priority:fresh?'high':'auto',cache:fresh?'reload':'default'});
       if (response.status!==200) throw Error('Could not load complete edit');
       const blob=await response.blob();
-      const expected=Number(response.headers.get('Content-Length'));
-      if (!blob.size || (expected && expected!==blob.size)) throw Error('Incomplete edit');
+      const expected=fileBytes[id][compact?1:0];
+      if (blob.size!==expected) throw Error('Incomplete edit');
       let stored=false;
       if (disk) try {await disk.put(path(id),new Response(blob)); stored=true;} catch {}
       if (!stored) {
