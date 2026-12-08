@@ -154,6 +154,7 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
 .nlist li b{flex:none;min-width:58px;color:var(--mute);font-weight:600}
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+.launch-error{padding:35vh 20px 0;text-align:center}.launch-error button{margin-top:14px}
 </style>
 </head>
 <body>
@@ -201,8 +202,383 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
   <div class="list"><div class="shots" id="shots"></div><ul class="nlist" id="nlist"></ul></div>
 </section>
 
-<script src="config.js?v=beige-20261208-1"></script>
-<script src="review-media.js?v=beige-20261208-1"></script>
+<!-- embedded review startup: begin -->
+<script id="review-catalog" type="application/json">{
+  "title": "Venture",
+  "subtitle": "Beige edits",
+  "ratio": 0.5625,
+  "groups": {
+    "s1": "Raindance",
+    "s2": "Dancing Shadows",
+    "s3": "On 2nite",
+    "s4": "Let’s Party!2"
+  },
+  "order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "items": [
+    {
+      "id": "s1-claude",
+      "kind": "video",
+      "group": "s1",
+      "title": "Pull Up, Lean In",
+      "tag": "Claude",
+      "tagAlt": false,
+      "meta": [
+        "Raindance",
+        "Dave feat. Tems",
+        "11.2s"
+      ],
+      "short": "C",
+      "shots": [
+        0.0,
+        2.25,
+        4.483333333333333,
+        6.166666666666667,
+        7.85,
+        9.533333333333333
+      ]
+    },
+    {
+      "id": "s1-gemini",
+      "kind": "video",
+      "group": "s1",
+      "title": "Mayfair Arrival Groove",
+      "tag": "Gemini",
+      "tagAlt": true,
+      "meta": [
+        "Raindance",
+        "Dave feat. Tems",
+        "11.2s"
+      ],
+      "short": "G",
+      "shots": [
+        0.0,
+        1.6833333333333333,
+        3.933333333333333,
+        5.6,
+        7.85,
+        9.533333333333333
+      ]
+    },
+    {
+      "id": "s2-claude",
+      "kind": "video",
+      "group": "s2",
+      "title": "Getting Dressed",
+      "tag": "Claude",
+      "tagAlt": false,
+      "meta": [
+        "Dancing Shadows",
+        "Purrple Cat",
+        "10.9s"
+      ],
+      "short": "C",
+      "shots": [
+        0.0,
+        3.2666666666666666,
+        5.45,
+        7.083333333333333,
+        8.733333333333333
+      ]
+    },
+    {
+      "id": "s2-gemini",
+      "kind": "video",
+      "group": "s2",
+      "title": "Golden Hour Shadows",
+      "tag": "Gemini",
+      "tagAlt": true,
+      "meta": [
+        "Dancing Shadows",
+        "Purrple Cat",
+        "10.9s"
+      ],
+      "short": "G",
+      "shots": [
+        0.0,
+        1.0833333333333333,
+        2.7333333333333334,
+        4.366666666666666,
+        5.45,
+        6.55,
+        8.183333333333334,
+        9.816666666666666
+      ]
+    },
+    {
+      "id": "s3-claude",
+      "kind": "video",
+      "group": "s3",
+      "title": "Two Step Roll Call",
+      "tag": "Claude",
+      "tagAlt": false,
+      "meta": [
+        "On 2nite",
+        "Silva Bumpa",
+        "10.6s"
+      ],
+      "short": "C",
+      "shots": [
+        0.0,
+        1.3166666666666667,
+        2.2,
+        3.0833333333333335,
+        3.966666666666667,
+        4.85,
+        5.733333333333333,
+        7.066666666666666,
+        7.933333333333334,
+        9.266666666666667
+      ]
+    },
+    {
+      "id": "s3-gemini",
+      "kind": "video",
+      "group": "s3",
+      "title": "Midnight Cullinan Shuffle",
+      "tag": "Gemini",
+      "tagAlt": true,
+      "meta": [
+        "On 2nite",
+        "Silva Bumpa",
+        "10.6s"
+      ],
+      "short": "G",
+      "shots": [
+        0.0,
+        0.8833333333333333,
+        2.65,
+        3.533333333333333,
+        4.85,
+        6.183333333333334,
+        7.066666666666666,
+        7.933333333333334,
+        9.266666666666667
+      ]
+    },
+    {
+      "id": "s4-claude",
+      "kind": "video",
+      "group": "s4",
+      "title": "Wrapped",
+      "tag": "Claude",
+      "tagAlt": false,
+      "meta": [
+        "Let’s Party!2",
+        "PeriTune",
+        "10.2s"
+      ],
+      "short": "C",
+      "shots": [
+        0.0,
+        1.7,
+        2.55,
+        3.4,
+        5.1,
+        6.8,
+        8.5
+      ]
+    },
+    {
+      "id": "s4-gemini",
+      "kind": "video",
+      "group": "s4",
+      "title": "Brass Stab Gift Lookbook",
+      "tag": "Gemini",
+      "tagAlt": true,
+      "meta": [
+        "Let’s Party!2",
+        "PeriTune",
+        "10.2s"
+      ],
+      "short": "G",
+      "shots": [
+        0.0,
+        0.85,
+        1.7,
+        2.966666666666667,
+        4.25,
+        5.1,
+        5.95,
+        7.216666666666667,
+        8.933333333333334
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "s1",
+      "title": "Raindance",
+      "artist": "Dave feat. Tems",
+      "credit": "Private review audio. Commercial release rights need confirmation.",
+      "trend_evidence": "TikTok’s 4 December year-end report ranked it first in the UK for 2026, with 2.1bn UK video views. The figure covers the year.",
+      "trend_source": "https://newsroom.tiktok.com/year-on-tiktok-2026-the-moments-we-already-miss?lang=en-GB",
+      "license_url": null,
+      "attribution_url": null
+    },
+    {
+      "id": "s2",
+      "title": "Dancing Shadows",
+      "artist": "Purrple Cat",
+      "credit": "Music by Purrple Cat · Dancing Shadows · shortened excerpt · CC BY 4.0.",
+      "trend_evidence": "DiscoTok ranked it eighth in its 30 November–6 December TikTok sound collection, updated 7 December. The publisher gives no UK-specific ranking.",
+      "trend_source": "https://discotok.com/en/trending/2026-week-49",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_url": "https://purrplecat.itch.io/city-nights"
+    },
+    {
+      "id": "s3",
+      "title": "On 2nite",
+      "artist": "Silva Bumpa",
+      "credit": "Private review audio. Commercial release rights need confirmation.",
+      "trend_evidence": "TikTok ranked it third in its UK summer chart. PlayedNext also ranked it 14th in its 30 November–6 December UK DJ-set chart. The December measurement covers DJ sets.",
+      "trend_source": "https://newsroom.tiktok.com/kylas-do-you-mind-is-tiktoks-uk-song-of-the-summer-2026-as-uk-garage-takes-over-the-summer?lang=en-GB",
+      "license_url": null,
+      "attribution_url": null
+    },
+    {
+      "id": "s4",
+      "title": "Let’s Party!2",
+      "artist": "PeriTune",
+      "credit": "Music by PeriTune · Let’s Party!2 · shortened and tempo adjusted · CC BY 4.0.",
+      "trend_evidence": "A festive brass and funk choice inspired by the 7 December UK chart, where three Christmas recordings held the first three places. This particular recording has no verified UK rank.",
+      "trend_source": "https://tokchart.com/tiktok-trending-songs/uk",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_url": "https://peritune.com/blog/2015/12/03/lets-party2/"
+    }
+  ]
+}
+</script>
+<script>
+const CONFIG = {"key": "tiktokreview:venture-beige-edit-review", "wrappedStore": "fwgfTHUo6L9LmzUOkLSXVC10LvncrBjwebplXmQ+SelJor0ykq+HNnusv3SSBCqtXuoy2uVMfsnlRfbgTvD8xB3b1QBW6XVNnZ7xDWMH03EKcfjGCMYNBM+9nSJpOec41JmMaQ=="};
+
+// The native player can stream a protected byte range while the rest of the batch is cached.
+const reviewMedia = (() => {
+  const cacheName = 'venture-beige-edits:ciphertext:v1';
+  const session = Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+  const ready = new Set(), pending = new Map(), queue = new Set(), memory = new Map();
+  const base = new URL('.',location.href);
+  let key, rangeKey, disk, streaming = false, count = 0, running = 0, started = false;
+  const path = id => new URL('media/'+id+'.bin',base).href;
+  const unwrap = (bytes,aad) => crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(aad)},key,bytes.subarray(12));
+  function progress() {
+    const label = document.querySelector('#clipProgress');
+    if (label) {label.hidden=!count;label.textContent=ready.size+' of '+count+' videos ready';}
+  }
+  async function unlock() {
+    const text = new URLSearchParams(location.hash.slice(1)).get('k') || '';
+    if (!/^[\w-]{43}$/.test(text)) throw Error('Missing review link');
+    const bytes = Uint8Array.from(atob(text.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+    key = await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt']);
+    const wrapped = Uint8Array.from(atob(CONFIG.wrappedStore),c=>c.charCodeAt(0));
+    CONFIG.store = new TextDecoder().decode(await unwrap(wrapped,'venture-beige-sync-v1'));
+    rangeKey = await crypto.subtle.importKey('raw',bytes,'AES-CTR',false,['decrypt']);
+    try { disk = await caches.open(cacheName); } catch {}
+    if (!navigator.serviceWorker || !disk) return;
+    const script = new URL('stream-worker.js',base).href;
+    navigator.serviceWorker.addEventListener('message',event => {
+      if (event.data?.type==='beige-key' && event.source?.scriptURL===script)
+        event.ports[0]?.postMessage(event.data.session===session?rangeKey:null);
+    });
+    try {
+      const setup = (async () => {
+        await navigator.serviceWorker.register(script,{scope:base.href});
+        await navigator.serviceWorker.ready;
+        if (navigator.serviceWorker.controller?.scriptURL!==script) await new Promise(resolve => {
+          const change = () => {if(navigator.serviceWorker.controller?.scriptURL===script){navigator.serviceWorker.removeEventListener('controllerchange',change);resolve();}};
+          navigator.serviceWorker.addEventListener('controllerchange',change);change();
+        });
+        const channel = new MessageChannel();
+        const confirmation = new Promise(resolve=>{channel.port1.onmessage=()=>{channel.port1.close();resolve();};});
+        navigator.serviceWorker.controller.postMessage({type:'unlock-beige',session,key:rangeKey},[channel.port2]);
+        await confirmation;
+        streaming=true;
+      })();
+      await Promise.race([setup,new Promise(resolve=>setTimeout(resolve,1900))]);
+    } catch { /* Whole-file decryption also works when a browser disables service workers. */ }
+  }
+  async function discard(id) {
+    ready.delete(id); memory.delete(id);
+    try { await disk?.delete(path(id)); } catch {}
+    progress();
+  }
+  async function fetchClip(id, fresh=false) {
+    if (memory.has(id)) return memory.get(id);
+    if (disk && ready.has(id)) {
+      try {
+        const response = await disk.match(path(id));
+        if (response) return await response.blob();
+      } catch {}
+      ready.delete(id);
+    }
+    if (pending.has(id)) return pending.get(id);
+    queue.delete(id);
+    const task = (async()=>{
+      const response=await fetch(path(id),{priority:fresh?'high':'auto',cache:fresh?'reload':'default'});
+      if (response.status!==200) throw Error('Could not load complete edit');
+      const blob=await response.blob();
+      const expected=Number(response.headers.get('Content-Length'));
+      if (!blob.size || (expected && expected!==blob.size)) throw Error('Incomplete edit');
+      let stored=false;
+      if (disk) try {await disk.put(path(id),new Response(blob)); stored=true;} catch {}
+      if (!stored) {
+        if (memory.size>=3) {const oldest=memory.keys().next().value;memory.delete(oldest);ready.delete(oldest);}
+        memory.set(id,blob);
+      }
+      ready.add(id);progress();return blob;
+    })().finally(()=>pending.delete(id));
+    pending.set(id,task);return task;
+  }
+  const failed = new Set();
+  function pump() {
+    while (started && running<(matchMedia('(pointer:coarse)').matches?1:2) && queue.size) {
+      const id=queue.values().next().value;queue.delete(id);
+      if(ready.has(id)||pending.has(id))continue;
+      running++;
+      fetchClip(id).catch(()=>failed.add(id)).finally(()=>{running--;pump();});
+    }
+  }
+  function prioritise(ids) {
+    const rest=[...queue];queue.clear();
+    for(const id of [...ids,...rest]) if(id && rest.includes(id)) queue.add(id);
+  }
+  async function start(items,first) {
+    count=items.length;
+    const order=items.slice(first).concat(items.slice(0,first));
+    let saved=new Set();
+    try {if(disk)saved=new Set((await disk.keys()).map(req=>req.url));} catch {}
+    for(const item of order){if(saved.has(path(item.id)))ready.add(item.id);else queue.add(item.id);}
+    progress();
+    // Let the first range reach the active video before the batch starts downloading.
+    const begin=()=>{started=true;pump();};
+    document.addEventListener('playing',begin,{capture:true,once:true});
+    setTimeout(begin,3500);
+    window.addEventListener('online',()=>{for(const id of failed)queue.add(id);failed.clear();pump();});
+  }
+  async function clearURL(id) {
+    for (let attempt=0;attempt<2;attempt++) {
+      try {
+        const blob=await fetchClip(id,attempt>0);
+        const clear=await unwrap(new Uint8Array(await blob.arrayBuffer()),id);
+        return URL.createObjectURL(new Blob([clear],{type:'video/mp4'}));
+      } catch(error) {
+        await discard(id);
+        if (attempt) throw error;
+      }
+    }
+  }
+  function streamURL(id) {
+    return streaming ? new URL('stream/'+id+'.mp4?session='+session,base).href : null;
+  }
+  return {unlock,start,prioritise,clearURL,streamURL};
+})();
+
+</script>
+<!-- embedded review startup: end -->
 <script>
 "use strict";
 const $=s=>document.querySelector(s);
@@ -212,7 +588,9 @@ const ICON_OFF='<svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><pat
 let act=0,items=[],soundCredits=[],cats={},order=[],feedTitle="Review",slides=[],cur=-1,muted=true,syncTimer=null,syncing=false,dirty=false;
 let state={votes:{},notes:{},name:""};
 try{state={...state,...JSON.parse(localStorage.getItem(STORE_KEY)||"{}")}}catch(e){}
-if(!state.notes)state.notes={};
+for(const field of ["votes","notes"]) {
+  if (!state[field] || typeof state[field]!=="object" || Array.isArray(state[field])) state[field]={};
+}
 /* notes: state.notes[id] = {all:"text", shots:{"3":"text"}, t:ms}; shot keys are 1-based */
 const noteOf=id=>state.notes[id]||{all:"",shots:{}};
 const hasNote=id=>{const n=state.notes[id];return !!n&&(!!(n.all||"").trim()||Object.values(n.shots||{}).some(x=>(x||"").trim()))};
@@ -224,7 +602,12 @@ function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}cat
 const pool=[0,1].map(()=>{const v=document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.muted=true;v.loop=true;v.preload="auto";v.disableRemotePlayback=true;return v});
 
 function bindClip(video,id,current){
-  if(video.dataset.id===id)return;
+  if(video.dataset.id===id){
+    if(current && video._loadOnActivation){const load=video._loadOnActivation;video._loadOnActivation=null;load()}
+    return;
+  }
+  video._loadOnActivation=null;
+  clearTimeout(video._startupTimer);
   const ticket=(video._clipTicket||0)+1;
   video._clipTicket=ticket;
   video.dataset.id=id;
@@ -232,27 +615,37 @@ function bindClip(video,id,current){
   video.pause();video.classList.remove("on");
   video.removeAttribute("src");video.load();
   if(video._objectURL){URL.revokeObjectURL(video._objectURL);video._objectURL=null}
-  function playIfActive(){
-    if(cur>=0 && curVideo()===video && items[cur].id===id && !nOpen && !slides[cur].querySelector(".paused.show")){
-      video.muted=muted;video.play().catch(()=>{});
+  let fallback=false;
+  function failed() {
+    if(video._clipTicket!==ticket)return;
+    video.dataset.id="";
+    if(cur>=0&&curVideo()===video){
+      toast("Video interrupted. Tap to retry.");
+      slides[cur].querySelector(".paused").classList.add("show");
     }
   }
+  function playIfActive(){
+    if(cur>=0 && curVideo()===video && items[cur].id===id && !nOpen && !slides[cur].querySelector(".paused.show")) playCurrent(video);
+  }
   async function useFullFile(){
-    video.onerror=null;
+    if(fallback || video._clipTicket!==ticket)return;
+    if(!current && (cur<0 || curVideo()!==video)){video._loadOnActivation=useFullFile;return}
+    fallback=true;clearTimeout(video._startupTimer);video.onerror=null;
     try{
       const url=await reviewMedia.clearURL(id);
       if(video._clipTicket!==ticket){URL.revokeObjectURL(url);return}
+      video.onerror=failed;
       video._objectURL=url;video.src=url;video.load();playIfActive();
-    }catch{
-      if(video._clipTicket===ticket && curVideo()===video){
-        video.dataset.id=""; toast("Couldn’t load this edit. Tap to retry.");slides[cur].querySelector(".paused").classList.add("show");
-      }
-    }
+    }catch{failed()}
   }
   const url=reviewMedia.streamURL(id);
-  if(!url){useFullFile();return}
-  video.onerror=()=>{if(video._clipTicket===ticket)useFullFile()};
+
+  if(!url){if(current)useFullFile();else video._loadOnActivation=useFullFile;return}
+  video.onerror=useFullFile;
   video.src=url;video.preload=current?"auto":"metadata";video.load();playIfActive();
+  video._startupTimer=setTimeout(()=>{
+    if(video._clipTicket===ticket && curVideo()===video && video.readyState<2)useFullFile();
+  },9000);
 }
 
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("show"),1300)}
@@ -292,12 +685,12 @@ function activate(i){
   pool[1-act].pause();pool[1-act].classList.remove("on");
   bindClip(v,it.id,true);
   slide.insertBefore(v,slide.querySelector(".shade"));
-  v.muted=muted;v.playbackRate=v.defaultPlaybackRate;v.currentTime=0;
+  v.muted=muted;v.playbackRate=v.defaultPlaybackRate;if(v.readyState>=1)v.currentTime=0;
   const show=()=>{if(v===pool[act]&&v.dataset.id===items[cur].id)v.classList.add("on")};
   if(v.readyState>=2)show();
   ["loadeddata","playing","timeupdate"].forEach(ev=>v.addEventListener(ev,show,{once:true}));
-  v.play().catch(()=>{});
   slide.querySelector(".paused").classList.remove("show");
+  playCurrent(v);
   const nx=items[i+1],other=pool[1-act];
   if(nx&&nx.kind!=="image")bindClip(other,nx.id,false);
   for(let k=i+1;k<=i+3&&k<slides.length;k++){const im=slides[k].querySelector("img");if(im.loading==="lazy")im.loading="eager"}
@@ -305,7 +698,15 @@ function activate(i){
 }
 
 function curVideo(){return items[cur]&&items[cur].kind==="image"?null:pool[act]}
-function togglePlay(){const v=curVideo();if(!v)return;if(!v.dataset.id){bindClip(v,items[cur].id,true);return}const p=slides[cur].querySelector(".paused");if(v.paused){v.play().catch(()=>{});p.classList.remove("show")}else{v.pause();p.classList.add("show")}}
+function playCurrent(v){
+  const ticket=v._clipTicket;
+  v.play().catch(error=>{
+    if(error.name==="NotAllowedError" && ticket===v._clipTicket && cur>=0 && curVideo()===v && v.paused){
+      slides[cur].querySelector(".paused").classList.add("show");
+    }
+  });
+}
+function togglePlay(){const v=curVideo();if(!v)return;if(!v.dataset.id){slides[cur].querySelector(".paused").classList.remove("show");bindClip(v,items[cur].id,true);return}const p=slides[cur].querySelector(".paused");if(v.paused){p.classList.remove("show");playCurrent(v)}else{v.pause();p.classList.add("show")}}
 
 function setMuted(m){muted=m;pool.forEach(v=>{v.muted=m});$("#soundIcon").innerHTML=m?ICON_OFF:ICON_ON;$("#soundLbl").textContent=m?"Muted":"Sound";const v=curVideo();if(v&&v.paused===false)v.play().catch(()=>{});
   if(!m)pool.forEach(v=>{if(v!==curVideo()){const p=v.play();if(p)p.then(()=>v.pause()).catch(()=>{})}})}
@@ -410,9 +811,7 @@ $("#soundIcon").innerHTML=ICON_OFF;$("#soundLbl").textContent="Muted";
 
 async function startReview(){
   try{await reviewMedia.unlock()}catch{$("#locked").hidden=false;return}
-  const response=await fetch("feed.json?v=beige-20261208-1",{cache:"no-cache"});
-  if(!response.ok)throw Error("Feed unavailable");
-  const d=await response.json();
+  const d=JSON.parse(document.getElementById("review-catalog").textContent);
   items=d.items;cats=d.groups;order=d.order;soundCredits=d.sounds;feedTitle=d.title+" · "+d.subtitle;
   document.title=feedTitle;
   $("#brand").innerHTML=esc(d.title)+" <span>"+esc(d.subtitle)+"</span>";
@@ -433,7 +832,7 @@ async function startReview(){
   const group=new URLSearchParams(location.search).get("review")||target;
   function startIndex(){
     if(explicit>=0)return explicit;
-    const inGroup=x=>!group||!Object.hasOwn(cats,group)||x.group===group;
+    const inGroup=x=>!group||!Object.prototype.hasOwnProperty.call(cats,group)||x.group===group;
     const unvoted=items.findIndex(x=>inGroup(x)&&!vote(x.id));
     return unvoted<0?Math.max(0,items.findIndex(inGroup)):unvoted;
   }
@@ -452,7 +851,7 @@ async function startReview(){
   }catch{setSync("err","Offline. Picks stay on this device.")}
   addEventListener("online",()=>sync(false));
 }
-startReview().catch(()=>{$("#app").hidden=false;$("#feed").textContent="The feed could not load. Refresh to try again."});
+startReview().catch(()=>{$("#app").hidden=false;$("#feed").innerHTML='<p class="launch-error">The review was interrupted.<br><button class="btn" type="button">Try again</button></p>';$("#feed button").onclick=()=>location.reload()});
 </script>
 </body>
 </html>
