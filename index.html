@@ -7,9 +7,6 @@
 <meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="referrer" content="no-referrer"><title>Venture · Beige edit review</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap">
 <style>
 /* Layout: one phone-width column of full-height snapping slides; overlays for type chips (top), caption (bottom left), vote rail (right). */
 :root{
@@ -155,6 +152,7 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
 
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 .launch-error{padding:35vh 20px 0;text-align:center}.launch-error button{margin-top:14px}
+#loadingVideo{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);pointer-events:none;padding:8px 13px;border-radius:14px;background:rgba(0,0,0,.74);font-size:12px;white-space:nowrap;z-index:4}
 </style>
 </head>
 <body>
@@ -177,6 +175,7 @@ kbd{font:inherit;font-size:11px;padding:1px 5px;border:1px solid var(--line);bor
     <button class="vb keep" id="keepBtn" aria-pressed="false" aria-label="Keep"><span class="o"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>Keep</button>
     <button class="vb del" id="delBtn" aria-pressed="false" aria-label="Delete"><span class="o"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>Delete</button>
   </div>
+  <div id="loadingVideo" role="status" hidden></div>
   <div class="toast" id="toast" role="status"></div>
 </div>
 
@@ -458,12 +457,16 @@ const CONFIG = {"key": "tiktokreview:venture-beige-edit-review", "wrappedStore":
 
 // The native player can stream a protected byte range while the rest of the batch is cached.
 const reviewMedia = (() => {
-  const cacheName = 'venture-beige-edits:ciphertext:v1';
+  const phoneLayout = matchMedia('(max-width: 650px), (pointer: coarse)').matches;
+  let quality = 'auto';
+  try { quality = sessionStorage.getItem('beige-playback-quality') || 'auto'; } catch {}
+  const compact = quality!=='full' && phoneLayout;
+  const cacheName = compact ? 'venture-beige-edits:mobile:v1' : 'venture-beige-edits:ciphertext:v1';
   const session = Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
   const ready = new Set(), pending = new Map(), queue = new Set(), memory = new Map();
   const base = new URL('.',location.href);
   let key, rangeKey, disk, streaming = false, count = 0, running = 0, started = false;
-  const path = id => new URL('media/'+id+'.bin',base).href;
+  const path = id => new URL((compact?'mobile/':'media/')+id+'.bin',base).href;
   const unwrap = (bytes,aad) => crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(aad)},key,bytes.subarray(12));
   function progress() {
     const label = document.querySelector('#clipProgress');
@@ -478,7 +481,7 @@ const reviewMedia = (() => {
     CONFIG.store = new TextDecoder().decode(await unwrap(wrapped,'venture-beige-sync-v1'));
     rangeKey = await crypto.subtle.importKey('raw',bytes,'AES-CTR',false,['decrypt']);
     try { disk = await caches.open(cacheName); } catch {}
-    if (!navigator.serviceWorker || !disk) return;
+    if (phoneLayout || !navigator.serviceWorker || !disk) return;
     const script = new URL('stream-worker.js',base).href;
     navigator.serviceWorker.addEventListener('message',event => {
       if (event.data?.type==='beige-key' && event.source?.scriptURL===script)
@@ -556,14 +559,20 @@ const reviewMedia = (() => {
     // Let the first range reach the active video before the batch starts downloading.
     const begin=()=>{started=true;pump();};
     document.addEventListener('playing',begin,{capture:true,once:true});
-    setTimeout(begin,3500);
+    if (!phoneLayout) setTimeout(begin,3500);
     window.addEventListener('online',()=>{for(const id of failed)queue.add(id);failed.clear();pump();});
   }
-  async function clearURL(id) {
+  async function clearURL(id,original=false) {
+    if(original && compact) {
+      const response=await fetch(new URL('media/'+id+'.bin',base));
+      if(!response.ok) throw Error('Original unavailable');
+      const clear=await unwrap(new Uint8Array(await response.arrayBuffer()),id);
+      return URL.createObjectURL(new Blob([clear],{type:'video/mp4'}));
+    }
     for (let attempt=0;attempt<2;attempt++) {
       try {
         const blob=await fetchClip(id,attempt>0);
-        const clear=await unwrap(new Uint8Array(await blob.arrayBuffer()),id);
+        const clear=await unwrap(new Uint8Array(await blob.arrayBuffer()),compact?'mobile:'+id:id);
         return URL.createObjectURL(new Blob([clear],{type:'video/mp4'}));
       } catch(error) {
         await discard(id);
@@ -574,7 +583,16 @@ const reviewMedia = (() => {
   function streamURL(id) {
     return streaming ? new URL('stream/'+id+'.mp4?session='+session,base).href : null;
   }
-  return {unlock,start,prioritise,clearURL,streamURL};
+  function changeQuality(id) {
+    // Retain both the private fragment and the current edit when switching renditions.
+    try {sessionStorage.setItem('beige-playback-quality', compact?'full':'auto');}
+    catch {return false;}
+    const fragment=new URLSearchParams(location.hash.slice(1));
+    fragment.set('edit',id);
+    history.replaceState(null,'',location.pathname+location.search+'#'+fragment);
+    location.reload();return true;
+  }
+  return {unlock,start,prioritise,clearURL,streamURL,compact,phoneLayout,changeQuality};
 })();
 
 </script>
@@ -599,8 +617,20 @@ const vote=id=>(state.votes[id]&&state.votes[id].v)||"";
 function persist(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state))}catch(e){}}
 
 /* two pooled video elements: one plays, one preloads the next clip */
-const pool=[0,1].map(()=>{const v=document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.muted=true;v.loop=true;v.preload="auto";v.disableRemotePlayback=true;return v});
+const pool=[0,1].map(()=>{const v=document.createElement("video");v.playsInline=true;v.setAttribute("playsinline","");v.setAttribute("webkit-playsinline","");v.muted=true;v.defaultMuted=true;v.setAttribute("muted","");v.loop=true;v.preload="auto";v.disableRemotePlayback=true;return v});
 
+let loadingTimer;
+function indicateLoading(video,id) {
+  const label=$("#loadingVideo");
+  clearTimeout(loadingTimer);
+  label.hidden=true;
+  loadingTimer=setTimeout(()=>{
+    if(cur>=0 && items[cur].id===id && video.dataset.id===id && video.readyState<2){
+      label.textContent=reviewMedia.compact?"Loading video…":"Loading high-quality video…";
+      label.hidden=false;
+    }
+  },650);
+}
 function bindClip(video,id,current){
   if(video.dataset.id===id){
     if(current && video._loadOnActivation){const load=video._loadOnActivation;video._loadOnActivation=null;load()}
@@ -620,7 +650,7 @@ function bindClip(video,id,current){
     if(video._clipTicket!==ticket)return;
     video.dataset.id="";
     if(cur>=0&&curVideo()===video){
-      toast("Video interrupted. Tap to retry.");
+      $("#loadingVideo").hidden=true;toast("Video interrupted. Tap to retry.");
       slides[cur].querySelector(".paused").classList.add("show");
     }
   }
@@ -683,14 +713,14 @@ function activate(i){
   if(pool[1-act].dataset.id===it.id)act=1-act;
   const v=pool[act];
   pool[1-act].pause();pool[1-act].classList.remove("on");
-  bindClip(v,it.id,true);
+  bindClip(v,it.id,true);indicateLoading(v,it.id);
   slide.insertBefore(v,slide.querySelector(".shade"));
   v.muted=muted;v.playbackRate=v.defaultPlaybackRate;if(v.readyState>=1)v.currentTime=0;
-  const show=()=>{if(v===pool[act]&&v.dataset.id===items[cur].id)v.classList.add("on")};
+  const show=()=>{if(v===pool[act]&&v.dataset.id===items[cur].id){v.classList.add("on");$("#loadingVideo").hidden=true}};
   if(v.readyState>=2)show();
   ["loadeddata","playing","timeupdate"].forEach(ev=>v.addEventListener(ev,show,{once:true}));
   slide.querySelector(".paused").classList.remove("show");
-  playCurrent(v);
+  if(v.hasAttribute("src"))playCurrent(v);
   const nx=items[i+1],other=pool[1-act];
   if(nx&&nx.kind!=="image")bindClip(other,nx.id,false);
   for(let k=i+1;k<=i+3&&k<slides.length;k++){const im=slides[k].querySelector("img");if(im.loading==="lazy")im.loading="eager"}
@@ -734,7 +764,7 @@ function renderSheet(){const c=counts();$("#sS").textContent=c.s;$("#sK").textCo
   $("#list").innerHTML=order.filter(cat=>items.some(x=>x.group===cat)).map(cat=>{const all=items.filter(x=>x.group===cat),kept=all.filter(x=>/[KS]/.test(vote(x.id))).length,sup=all.filter(x=>vote(x.id)==="S").length;
     return `<div class="grp"><h3>${esc(cats[cat])}<span>${sup?"★ "+sup+" · ":""}${kept} kept of ${all.length}</span></h3><div class="thumbs">${all.map(x=>{const v=vote(x.id);return `<button class="th ${({K:"k",D:"d",S:"s"}[v])||"u"}" data-id="${esc(x.id)}" aria-label="${esc((x.title||cats[cat])+", "+(x.meta||[]).join(", "))}"><img src="Posters/${esc(x.id)}.jpg" alt="" loading="lazy">${hasNote(x.id)?'<b class="n"></b>':""}<i>${esc(x.short||"")}${({K:" ✓",D:" ✕",S:" ★"}[v])||""}</i></button>`}).join("")}</div></div>`}).join("")+
   `<div class="row"><input class="name" id="name" placeholder="Your name (optional)" aria-label="Your name" value="${esc(state.name||"")}"><button class="btn solid" id="syncNow">Save now</button><button class="btn" id="copy">Copy list</button><button class="btn" id="export">Save picks</button></div>
-   <button class="btn" id="saveMP4">Save current MP4</button><textarea class="fallback" id="fb" hidden readonly aria-label="Your picks as text"></textarea>
+   <button class="btn" id="saveMP4">Save highest-quality MP4</button><button class="btn" id="qualityBtn"></button><textarea class="fallback" id="fb" hidden readonly aria-label="Your picks as text"></textarea>
    <p class="help">Tap Super, Keep or Delete and it moves on. Super is for your favourites: it also counts as a keep. Tap the same button again to clear it. Scroll back any time to change a vote. Votes and notes save to this link automatically.<br>On a laptop: <kbd>↑</kbd> <kbd>↓</kbd> move, <kbd>S</kbd> super, <kbd>K</kbd> keep, <kbd>D</kbd> delete, <kbd>Space</kbd> pause, <kbd>M</kbd> sound, <kbd>N</kbd> notes.</p>`;
   $("#name").addEventListener("input",e=>{state.name=e.target.value;persist();queueSync()});
   $("#export").onclick=()=>{
@@ -742,11 +772,15 @@ function renderSheet(){const c=counts();$("#sS").textContent=c.s;$("#sK").textCo
     const url=URL.createObjectURL(new Blob([JSON.stringify({review:"Beige TikTok edits",saved:new Date().toISOString(),picks},null,2)],{type:"application/json"}));
     const a=document.createElement("a");a.href=url;a.download="Beige edit picks.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
   };
+  const qualityBtn=$("#qualityBtn");
+  qualityBtn.hidden=!reviewMedia.phoneLayout;
+  qualityBtn.textContent=reviewMedia.compact?"Play at highest quality":"Use mobile playback";
+  qualityBtn.onclick=()=>{if(!reviewMedia.changeQuality(items[cur].id))toast("Use Save highest-quality MP4 to open the original.")};
   $("#saveMP4").onclick=async e=>{
     const btn=e.currentTarget,item=items[cur];btn.disabled=true;btn.textContent="Preparing MP4…";
-    try{const url=await reviewMedia.clearURL(item.id),a=document.createElement("a");a.href=url;a.download=item.title+".mp4";a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+    try{const url=await reviewMedia.clearURL(item.id,true),a=document.createElement("a");a.href=url;a.download=item.title+".mp4";a.click();setTimeout(()=>URL.revokeObjectURL(url),60000)}
     catch{toast("Couldn’t save this video. Try again.")}
-    finally{btn.disabled=false;btn.textContent="Save current MP4";}
+    finally{btn.disabled=false;btn.textContent="Save highest-quality MP4";}
   };
   const info=document.createElement("details");
   info.className="help";

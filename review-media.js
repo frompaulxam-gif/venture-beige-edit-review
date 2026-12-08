@@ -1,11 +1,15 @@
 // The native player can stream a protected byte range while the rest of the batch is cached.
 const reviewMedia = (() => {
-  const cacheName = 'venture-beige-edits:ciphertext:v1';
+  const phoneLayout = matchMedia('(max-width: 650px), (pointer: coarse)').matches;
+  let quality = 'auto';
+  try { quality = sessionStorage.getItem('beige-playback-quality') || 'auto'; } catch {}
+  const compact = quality!=='full' && phoneLayout;
+  const cacheName = compact ? 'venture-beige-edits:mobile:v1' : 'venture-beige-edits:ciphertext:v1';
   const session = Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
   const ready = new Set(), pending = new Map(), queue = new Set(), memory = new Map();
   const base = new URL('.',location.href);
   let key, rangeKey, disk, streaming = false, count = 0, running = 0, started = false;
-  const path = id => new URL('media/'+id+'.bin',base).href;
+  const path = id => new URL((compact?'mobile/':'media/')+id+'.bin',base).href;
   const unwrap = (bytes,aad) => crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12),additionalData:new TextEncoder().encode(aad)},key,bytes.subarray(12));
   function progress() {
     const label = document.querySelector('#clipProgress');
@@ -20,7 +24,7 @@ const reviewMedia = (() => {
     CONFIG.store = new TextDecoder().decode(await unwrap(wrapped,'venture-beige-sync-v1'));
     rangeKey = await crypto.subtle.importKey('raw',bytes,'AES-CTR',false,['decrypt']);
     try { disk = await caches.open(cacheName); } catch {}
-    if (!navigator.serviceWorker || !disk) return;
+    if (phoneLayout || !navigator.serviceWorker || !disk) return;
     const script = new URL('stream-worker.js',base).href;
     navigator.serviceWorker.addEventListener('message',event => {
       if (event.data?.type==='beige-key' && event.source?.scriptURL===script)
@@ -98,14 +102,20 @@ const reviewMedia = (() => {
     // Let the first range reach the active video before the batch starts downloading.
     const begin=()=>{started=true;pump();};
     document.addEventListener('playing',begin,{capture:true,once:true});
-    setTimeout(begin,3500);
+    if (!phoneLayout) setTimeout(begin,3500);
     window.addEventListener('online',()=>{for(const id of failed)queue.add(id);failed.clear();pump();});
   }
-  async function clearURL(id) {
+  async function clearURL(id,original=false) {
+    if(original && compact) {
+      const response=await fetch(new URL('media/'+id+'.bin',base));
+      if(!response.ok) throw Error('Original unavailable');
+      const clear=await unwrap(new Uint8Array(await response.arrayBuffer()),id);
+      return URL.createObjectURL(new Blob([clear],{type:'video/mp4'}));
+    }
     for (let attempt=0;attempt<2;attempt++) {
       try {
         const blob=await fetchClip(id,attempt>0);
-        const clear=await unwrap(new Uint8Array(await blob.arrayBuffer()),id);
+        const clear=await unwrap(new Uint8Array(await blob.arrayBuffer()),compact?'mobile:'+id:id);
         return URL.createObjectURL(new Blob([clear],{type:'video/mp4'}));
       } catch(error) {
         await discard(id);
@@ -116,5 +126,14 @@ const reviewMedia = (() => {
   function streamURL(id) {
     return streaming ? new URL('stream/'+id+'.mp4?session='+session,base).href : null;
   }
-  return {unlock,start,prioritise,clearURL,streamURL};
+  function changeQuality(id) {
+    // Retain both the private fragment and the current edit when switching renditions.
+    try {sessionStorage.setItem('beige-playback-quality', compact?'full':'auto');}
+    catch {return false;}
+    const fragment=new URLSearchParams(location.hash.slice(1));
+    fragment.set('edit',id);
+    history.replaceState(null,'',location.pathname+location.search+'#'+fragment);
+    location.reload();return true;
+  }
+  return {unlock,start,prioritise,clearURL,streamURL,compact,phoneLayout,changeQuality};
 })();
