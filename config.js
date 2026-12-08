@@ -1,0 +1,1 @@
+const CONFIG = {"key": "tiktokreview:venture-beige-edit-review", "wrappedStore": "fwgfTHUo6L9LmzUOkLSXVC10LvncrBjwebplXmQ+SelJor0ykq+HNnusv3SSBCqtXuoy2uVMfsnlRfbgTvD8xB3b1QBW6XVNnZ7xDWMH03EKcfjGCMYNBM+9nSJpOec41JmMaQ=="};

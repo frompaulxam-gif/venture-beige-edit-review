@@ -1,0 +1,249 @@
+{
+  "title": "Venture",
+  "subtitle": "Beige edits",
+  "ratio": 0.5625,
+  "groups": {
+    "s1": "Raindance",
+    "s2": "Dancing Shadows",
+    "s3": "On 2nite",
+    "s4": "Let’s Party!2"
+  },
+  "order": [
+    "s1",
+    "s2",
+    "s3",
+    "s4"
+  ],
+  "items": [
+    {
+      "id": "s1-claude",
+      "kind": "video",
+      "group": "s1",
+      "title": "Pull Up, Lean In",
+      "tag": "Claude",
+      "tagAlt": false,
+      "meta": [
+        "Raindance",
+        "Dave feat. Tems",
+        "11.2s"
+      ],
+      "short": "C",
+      "shots": [
+        0.0,
+        2.25,
+        4.483333333333333,
+        6.166666666666667,
+        7.85,
+        9.533333333333333
+      ]
+    },
+    {
+      "id": "s1-gemini",
+      "kind": "video",
+      "group": "s1",
+      "title": "Mayfair Arrival Groove",
+      "tag": "Gemini",
+      "tagAlt": true,
+      "meta": [
+        "Raindance",
+        "Dave feat. Tems",
+        "11.2s"
+      ],
+      "short": "G",
+      "shots": [
+        0.0,
+        1.6833333333333333,
+        3.933333333333333,
+        5.6,
+        7.85,
+        9.533333333333333
+      ]
+    },
+    {
+      "id": "s2-claude",
+      "kind": "video",
+      "group": "s2",
+      "title": "Getting Dressed",
+      "tag": "Claude",
+      "tagAlt": false,
+      "meta": [
+        "Dancing Shadows",
+        "Purrple Cat",
+        "10.9s"
+      ],
+      "short": "C",
+      "shots": [
+        0.0,
+        3.2666666666666666,
+        5.45,
+        7.083333333333333,
+        8.733333333333333
+      ]
+    },
+    {
+      "id": "s2-gemini",
+      "kind": "video",
+      "group": "s2",
+      "title": "Golden Hour Shadows",
+      "tag": "Gemini",
+      "tagAlt": true,
+      "meta": [
+        "Dancing Shadows",
+        "Purrple Cat",
+        "10.9s"
+      ],
+      "short": "G",
+      "shots": [
+        0.0,
+        1.0833333333333333,
+        2.7333333333333334,
+        4.366666666666666,
+        5.45,
+        6.55,
+        8.183333333333334,
+        9.816666666666666
+      ]
+    },
+    {
+      "id": "s3-claude",
+      "kind": "video",
+      "group": "s3",
+      "title": "Two Step Roll Call",
+      "tag": "Claude",
+      "tagAlt": false,
+      "meta": [
+        "On 2nite",
+        "Silva Bumpa",
+        "10.6s"
+      ],
+      "short": "C",
+      "shots": [
+        0.0,
+        1.3166666666666667,
+        2.2,
+        3.0833333333333335,
+        3.966666666666667,
+        4.85,
+        5.733333333333333,
+        7.066666666666666,
+        7.933333333333334,
+        9.266666666666667
+      ]
+    },
+    {
+      "id": "s3-gemini",
+      "kind": "video",
+      "group": "s3",
+      "title": "Midnight Cullinan Shuffle",
+      "tag": "Gemini",
+      "tagAlt": true,
+      "meta": [
+        "On 2nite",
+        "Silva Bumpa",
+        "10.6s"
+      ],
+      "short": "G",
+      "shots": [
+        0.0,
+        0.8833333333333333,
+        2.65,
+        3.533333333333333,
+        4.85,
+        6.183333333333334,
+        7.066666666666666,
+        7.933333333333334,
+        9.266666666666667
+      ]
+    },
+    {
+      "id": "s4-claude",
+      "kind": "video",
+      "group": "s4",
+      "title": "Wrapped",
+      "tag": "Claude",
+      "tagAlt": false,
+      "meta": [
+        "Let’s Party!2",
+        "PeriTune",
+        "10.2s"
+      ],
+      "short": "C",
+      "shots": [
+        0.0,
+        1.7,
+        2.55,
+        3.4,
+        5.1,
+        6.8,
+        8.5
+      ]
+    },
+    {
+      "id": "s4-gemini",
+      "kind": "video",
+      "group": "s4",
+      "title": "Brass Stab Gift Lookbook",
+      "tag": "Gemini",
+      "tagAlt": true,
+      "meta": [
+        "Let’s Party!2",
+        "PeriTune",
+        "10.2s"
+      ],
+      "short": "G",
+      "shots": [
+        0.0,
+        0.85,
+        1.7,
+        2.966666666666667,
+        4.25,
+        5.1,
+        5.95,
+        7.216666666666667,
+        8.933333333333334
+      ]
+    }
+  ],
+  "sounds": [
+    {
+      "id": "s1",
+      "title": "Raindance",
+      "artist": "Dave feat. Tems",
+      "credit": "Private review audio. Commercial release rights need confirmation.",
+      "trend_evidence": "TikTok’s 4 December year-end report ranked it first in the UK for 2026, with 2.1bn UK video views. The figure covers the year.",
+      "trend_source": "https://newsroom.tiktok.com/year-on-tiktok-2026-the-moments-we-already-miss?lang=en-GB",
+      "license_url": null,
+      "attribution_url": null
+    },
+    {
+      "id": "s2",
+      "title": "Dancing Shadows",
+      "artist": "Purrple Cat",
+      "credit": "Music by Purrple Cat · Dancing Shadows · shortened excerpt · CC BY 4.0.",
+      "trend_evidence": "DiscoTok ranked it eighth in its 30 November–6 December TikTok sound collection, updated 7 December. The publisher gives no UK-specific ranking.",
+      "trend_source": "https://discotok.com/en/trending/2026-week-49",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_url": "https://purrplecat.itch.io/city-nights"
+    },
+    {
+      "id": "s3",
+      "title": "On 2nite",
+      "artist": "Silva Bumpa",
+      "credit": "Private review audio. Commercial release rights need confirmation.",
+      "trend_evidence": "TikTok ranked it third in its UK summer chart. PlayedNext also ranked it 14th in its 30 November–6 December UK DJ-set chart. The December measurement covers DJ sets.",
+      "trend_source": "https://newsroom.tiktok.com/kylas-do-you-mind-is-tiktoks-uk-song-of-the-summer-2026-as-uk-garage-takes-over-the-summer?lang=en-GB",
+      "license_url": null,
+      "attribution_url": null
+    },
+    {
+      "id": "s4",
+      "title": "Let’s Party!2",
+      "artist": "PeriTune",
+      "credit": "Music by PeriTune · Let’s Party!2 · shortened and tempo adjusted · CC BY 4.0.",
+      "trend_evidence": "A festive brass and funk choice inspired by the 7 December UK chart, where three Christmas recordings held the first three places. This particular recording has no verified UK rank.",
+      "trend_source": "https://tokchart.com/tiktok-trending-songs/uk",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "attribution_url": "https://peritune.com/blog/2015/12/03/lets-party2/"
+    }
+  ]
+}
